@@ -14,9 +14,9 @@ class UserService:
             return db_user
         
         user = self.user_api.get_user_info(user_vk_id)
-        self.user_repository.create(user) # Защитить от ошибки при сохранении в БД
+        db_user = self.user_repository.create(user) 
         
-        return user
+        return user           
     
     def load_user_info(self, user_vk_id: int) -> User:
         return self.user_api.get_user_info(user_vk_id)
