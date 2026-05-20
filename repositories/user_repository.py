@@ -8,7 +8,14 @@ class UserRepository(BaseRepository):
         return self.session.query(UserDB).filter(UserDB.vk_id == vk_id).one_or_none()
     
     def create(self, user: User) -> UserDB:
-        user_db = UserDB(**user.dict())
+        user_db = UserDB(
+            vk_id=user.vk_id,
+            first_name=user.first_name,
+            last_name=user.last_name,
+            birth_date=user.birth_date,
+            sex=user.sex,
+            city_id=user.city_id,
+            )
         self.session.add(user_db)
         self.session.commit()
         self.session.refresh(user_db)
