@@ -82,12 +82,15 @@ class VKUserAPI:
             item = response[0]
             birth_date = parse_vk_birth_date(item.get("bdate"))
 
+            city_data = item.get("city")
+            city_id = city_data.get("id") if city_data else None
+
             return Candidate(
                 vk_id=item["id"],
                 first_name=item["first_name"],
                 last_name=item["last_name"],
                 age=calculate_age(birth_date),
-                city_id=extract_city_id(item.get("city")),
+                city_id=city_id,
                 profile_url=f"https://vk.com/id{item['id']}"
                 )
         
