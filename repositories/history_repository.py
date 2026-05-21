@@ -41,3 +41,11 @@ class ViewHistoryRepository(BaseRepository):
             session_id=session_id
         ).delete()
         self.session.commit()
+
+    def get_history_entry(self, user_vk_id: int, candidate_vk_id: int, session_id: str = 'default') -> ViewHistoryDB | None:
+        """Получение записи из истории по кандидату"""
+        return self.session.query(ViewHistoryDB).filter_by(
+            user_vk_id=user_vk_id,
+            candidate_vk_id=candidate_vk_id,
+            session_id=session_id
+        ).first()
