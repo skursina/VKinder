@@ -21,20 +21,25 @@ from api.user_api import VKUserAPI
 
 
 def build_handler():
+    # Создаём сессию БД для текущего запроса
     session = get_session()
-
+    
+    # Инициализируем клиентов VK API
     group_client = VKClient(settings.VK_GROUP_TOKEN, settings.VK_API_VERSION)
     user_client = VKClient(settings.VK_USER_TOKEN, settings.VK_API_VERSION)
-
+     
+    # Инициализируем API-клиенты
     user_api = VKUserAPI(user_client)
     photo_api = VKPhotoAPI(user_client)
     message_api = VKMessageAPI(group_client)
 
+     # Инициализируем репозитории
     user_repository = UserRepository(session)
     favorite_repository = FavoriteRepository(session)
     blacklist_repository = BlacklistRepository(session)
     view_history_repository = ViewHistoryRepository(session)
 
+    # Инициализируем сервисы
     favorite_service = FavoriteService(favorite_repository, user_repository, view_history_repository)
     blacklist_service = BlacklistService(blacklist_repository, favorite_repository, user_repository, view_history_repository)
     user_service = UserService(user_api, user_repository)
@@ -49,22 +54,49 @@ def build_handler():
         user_repository=user_repository,
     )
 
-    return MessageHandler(
+    # Создаём обработчик сообщений
+    handler = MessageHandler(
         search_service=search_service,
         favorite_service=favorite_service,
         blacklist_service=blacklist_service,
         photo_service=photo_service,
         message_api=message_api
     )
-
+    
+    logger.info("Message handler successfully built")
+    return handler
 
 def main() -> None:
-    setup_logging()
-    settings.validate()
-    init_db()
-    handler = build_handler()
-    bot = VKBot(settings.VK_GROUP_TOKEN, settings.VK_GROUP_ID, handler)
-    bot.run()
+    try:
+         # Настройка логирования
+        setup_logging()
+        logger.info("Starting VKinder bot...")
+
+        # Проверка настроек
+        settings.validate()
+        logger.info("Settings validated successfully")
+
+        # Инициализация базы данных
+        init_db()
+        logger.info("Database initialized successfully")
+
+        # Создание обработчика    
+        handler = build_handler()
+
+        # Запуск бота
+        bot = VKBot(settings.VK_GROUP_TOKEN, settings.VK_GROUP_ID, handler)
+        logger.info("Bot is ready to work!")
+        bot.run()
+
+    except ValueError as e:
+        logger.error(f"Configuration error: {e}")
+        print(f"Ошибка конфигурации: {e}")
+        print("Проверьте файл .env и убедитесь, что все переменные окружения установлены")
+        
+    except Exception as e:
+        logger.error(f"Fatal error: {e}", exc_info=True)
+        print(f"Критическая ошибка: {e}")
+        print("Проверьте подключение к базе данных и токены VK API")
 
 
 if __name__ == "__main__":
