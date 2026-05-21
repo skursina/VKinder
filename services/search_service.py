@@ -33,14 +33,19 @@ class SearchService:
         age = calculate_age(user.birth_date)
         age_from = max((age or 30) - 5, 18)
         age_to = (age or 30) + 5
-        target_sex = 1 if user.sex == 0 else 1
-
+        if user.sex == 1:
+            target_sex = 2  # Мужчины
+        elif user.sex == 2:
+            target_sex = 1  # Женщины
+        else:
+            target_sex = 0  # Любой
+        
         return SearchParams(
             sex=target_sex,
             city_id=user.city_id,
             age_from=age_from,
             age_to=age_to,
-        )
+            )
 
     def find_candidate_for_user(self, user_vk_id: int, session_id: str = "default") -> tuple:
         """Поиск кандидата для пользователя"""
