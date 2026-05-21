@@ -11,12 +11,19 @@ class UserService:
     def get_or_create_user(self, user_vk_id: int) -> User:
         db_user = self.user_repository.get_by_vk_id(user_vk_id)
         if db_user:
-            return db_user
-        
+            # Конвертируем UserDB в User
+            return User(
+                vk_id=db_user.vk_id,
+                first_name=db_user.first_name,
+                last_name=db_user.last_name,
+                sex=db_user.sex,
+                city_id=db_user.city_id,
+                birth_date=db_user.birth_date
+            )
+    
         user = self.user_api.get_user_info(user_vk_id)
-        db_user = self.user_repository.create(user) 
-        
-        return user           
+        self.user_repository.create(user)
+        return user
     
     def load_user_info(self, user_vk_id: int) -> User:
         return self.user_api.get_user_info(user_vk_id)
