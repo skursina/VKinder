@@ -38,8 +38,7 @@ class VKUserAPI:
             "age_to": params.age_to,
             "count": params.count,
             "offset": params.offset,
-#            "fields": "city,bdate,relation,is_closed",
-            "fields": "bdate,is_closed",
+            "fields": "city,bdate,relation,is_closed",
             "status": 6,
             "has_photo": 1,
         }
