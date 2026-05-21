@@ -27,11 +27,11 @@ class FavoriteService:
             return False
         
         # Получаем данные кандидата из истории
-        history = self.view_history_repository.session.query(ViewHistoryDB).filter_by(
-            user_vk_id=user_vk_id,
-            candidate_vk_id=user_db.current_candidate_vk_id,
-            session_id=session_id
-        ).first()
+        history = self.view_history_repository.get_history_entry(
+            user_vk_id, 
+            user_db.current_candidate_vk_id, 
+            session_id
+        )
         
         if not history:
             logger.warning(f"Candidate {user_db.current_candidate_vk_id} not found in history")
