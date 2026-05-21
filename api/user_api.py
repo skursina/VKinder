@@ -70,7 +70,7 @@ class VKUserAPI:
     def get_candidate_by_id(self, user_id: int) -> Candidate | None:
         try:
             response = self.client.call_method(
-                "user.get", 
+                "users.get", 
                 {
                     "user_ids": user_id, 
                     "fields": "city,bdate,relation,is_closed"
