@@ -1,7 +1,7 @@
 # Командный проект по курсу «Профессиональная работа с Python»
 ## Участники проекта:
-Светлана Курсина (https://github.com/skursina)
-Тимур Шашков (https://github.com/cymburg)
+Светлана Курсина (https://github.com/skursina)  
+Тимур Шашков (https://github.com/cymburg)  
 Валентина Балыбердина-Панкратова (https://github.com/karbonealice-arch)
 
 # VKinder - Бот для поиска пары в VK
