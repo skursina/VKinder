@@ -1,6 +1,7 @@
 from config.settings import settings
 from utils.logging_config import setup_logging
-from loguru import logger
+import logging
+
 from bot.handlers import MessageHandler
 from bot.bot import VKBot
 from database.db import get_session
@@ -18,6 +19,8 @@ from api.client import VKClient
 from api.message_api import VKMessageAPI
 from api.photo_api import VKPhotoAPI
 from api.user_api import VKUserAPI
+
+logger = logging.getLogger(__name__)
 
 
 def build_handler():

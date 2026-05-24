@@ -58,7 +58,7 @@ class MessageHandler:
     def handle_next(self, user_id: int) -> None:
         """Обработка команды 'следующий'"""
         try:
-            candidate, photos = self.search_service.find_candidate_for_user(user_id)
+            candidate, photos = self.search_service.find_next_candidate(user_id)
             text = f"{candidate.first_name} {candidate.last_name}\n{candidate.profile_url}"
             if candidate.age:
                 text += f"\n🎂 Возраст: {candidate.age}"
@@ -118,8 +118,25 @@ class MessageHandler:
     def handle_blacklist(self, user_id: int) -> None:
         """Добавление в чёрный список"""
         if self.blacklist_service.add_current_to_blacklist(user_id):
-            # Показываем следующего кандидата
-            self.handle_next(user_id)
+            try:
+                candidate, photos = self.search_service.find_next_candidate(user_id)
+                text = f"{candidate.first_name} {candidate.last_name}\n{candidate.profile_url}"
+                if candidate.age:
+                    text += f"\n🎂 Возраст: {candidate.age}"
+                attachments = self.photo_service.build_attachments(photos)
+                self.message_api.send_message(
+                    user_id, 
+                    text, 
+                    KeyboardFactory.candidate_menu(), 
+                    attachments
+                )
+            except Exception as e:
+                logger.error(f"Error in blacklist for {user_id}: {e}")
+                self.message_api.send_message(
+                    user_id, 
+                    "❌ Кандидаты не найдены. Попробуйте позже.",
+                    KeyboardFactory.main_menu()
+                )
         else:
             self.message_api.send_message(
                 user_id, 
