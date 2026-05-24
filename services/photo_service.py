@@ -10,8 +10,12 @@ class PhotoService:
     
     def get_top_photos(self, user_id: int, limit: int = 3) -> list[Photo]:
         """Получение топ фотографий пользователя"""
-        pass
+        photos = self.photo_api.get_profile_photos(user_id)
+        return photos[:limit]
 
     def build_attachments(self, photos: list[Photo]) -> list[str]:
         """Построение списка вложений для отправки в сообщениях"""
-        pass
+        attachments = []
+        for photo in photos:
+            attachments.append(f"photo{photo.owner_id}_{photo.photo_id}")
+        return attachments
