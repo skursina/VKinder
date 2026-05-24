@@ -1,6 +1,6 @@
 from config.settings import settings
 from utils.logging_config import setup_logging
-
+from loguru import logger
 from bot.handlers import MessageHandler
 from bot.bot import VKBot
 from database.db import get_session
