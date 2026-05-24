@@ -36,7 +36,7 @@ VKinder - это VK-бот, который помогает находить п�
 
 1. Склонируйте репозиторий:
 ```bash
-git clone [https://github.com/skursina/VKinder.git](https://github.com/skursina/VKinder.git)
+git clone https://github.com/skursina/VKinder.git
 ```
 
 2. Создайте виртуальное окружение и установите зависимости:
