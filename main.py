@@ -26,17 +26,17 @@ logger = logging.getLogger(__name__)
 def build_handler():
     # Создаём сессию БД для текущего запроса
     session = get_session()
-    
+
     # Инициализируем клиентов VK API
     group_client = VKClient(settings.VK_GROUP_TOKEN, settings.VK_API_VERSION)
     user_client = VKClient(settings.VK_USER_TOKEN, settings.VK_API_VERSION)
-     
+
     # Инициализируем API-клиенты
     user_api = VKUserAPI(user_client)
     photo_api = VKPhotoAPI(user_client)
     message_api = VKMessageAPI(group_client)
 
-     # Инициализируем репозитории
+    # Инициализируем репозитории
     user_repository = UserRepository(session)
     favorite_repository = FavoriteRepository(session)
     blacklist_repository = BlacklistRepository(session)
@@ -44,7 +44,8 @@ def build_handler():
 
     # Инициализируем сервисы
     favorite_service = FavoriteService(favorite_repository, user_repository, view_history_repository)
-    blacklist_service = BlacklistService(blacklist_repository, favorite_repository, user_repository, view_history_repository)
+    blacklist_service = BlacklistService(blacklist_repository, favorite_repository, user_repository,
+                                         view_history_repository)
     user_service = UserService(user_api, user_repository)
     photo_service = PhotoService(photo_api)
     search_service = SearchService(
@@ -57,21 +58,23 @@ def build_handler():
         user_repository=user_repository,
     )
 
-    # Создаём обработчик сообщений
+    # Создаём обработчик сообщений с user_repository
     handler = MessageHandler(
         search_service=search_service,
         favorite_service=favorite_service,
         blacklist_service=blacklist_service,
         photo_service=photo_service,
-        message_api=message_api
+        message_api=message_api,
+        user_repository=user_repository
     )
-    
+
     logger.info("Message handler successfully built")
     return handler
 
+
 def main() -> None:
     try:
-         # Настройка логирования
+        # Настройка логирования
         setup_logging()
         logger.info("Starting VKinder bot...")
 
@@ -95,7 +98,7 @@ def main() -> None:
         logger.error(f"Configuration error: {e}")
         print(f"Ошибка конфигурации: {e}")
         print("Проверьте файл .env и убедитесь, что все переменные окружения установлены")
-        
+
     except Exception as e:
         logger.error(f"Fatal error: {e}", exc_info=True)
         print(f"Критическая ошибка: {e}")
