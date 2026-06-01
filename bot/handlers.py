@@ -93,6 +93,8 @@ class MessageHandler:
                 "✅ Добавлено в избранное!",
                 KeyboardFactory.candidate_menu()
             )
+            # Очищаем текущего кандидата
+            self.user_repository.set_current_candidate(user_id, None)
         else:
             self.message_api.send_message(
                 user_id,
@@ -129,33 +131,11 @@ class MessageHandler:
             # Сначала отправляем сообщение о добавлении в ЧС
             self.message_api.send_message(
                 user_id,
-                "Пользователь добавлен в чёрный список.",
+                "✅ Пользователь добавлен в чёрный список.",
                 KeyboardFactory.candidate_menu()
             )
-
-            # Затем ищем и показываем следующего кандидата
-            try:
-                # Очищаем текущего кандидата
-                self.user_repository.set_current_candidate(user_id, None)
-
-                candidate, photos = self.search_service.find_next_candidate(user_id)
-                text = f"{candidate.first_name} {candidate.last_name}\n{candidate.profile_url}"
-                if candidate.age:
-                    text += f"\n🎂 Возраст: {candidate.age}"
-                attachments = self.photo_service.build_attachments(photos)
-                self.message_api.send_message(
-                    user_id,
-                    text,
-                    KeyboardFactory.candidate_menu(),
-                    attachments
-                )
-            except Exception as e:
-                logger.error(f"Error finding next candidate after blacklist for {user_id}: {e}")
-                self.message_api.send_message(
-                    user_id,
-                    "❌ Кандидаты не найдены.",
-                    KeyboardFactory.main_menu()
-                )
+            # Очищаем текущего кандидата
+            self.user_repository.set_current_candidate(user_id, None)
         else:
             self.message_api.send_message(
                 user_id,
