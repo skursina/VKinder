@@ -10,16 +10,15 @@ class VKPhotoAPI:
         self.client = client
 
     def get_profile_photos(self, user_id: int) -> list[Photo]:
-        """Получение фотографий пользователя из VK API"""
+        """Получение всех фотографий пользователя из VK API"""
         try:
+            # Используем photos.getAll для получения всех фото пользователя
             response = self.client.call_method(
-                "photos.get",
+                "photos.getAll",
                 {
                     "owner_id": user_id,
-                    "album_id": "profile",  # Фото профиля
                     "extended": 1,  # Получаем дополнительную информацию (лайки)
-                    "photo_sizes": 0,  # Не нужны все размеры
-                    "count": 25  # Получаем до 25 фото
+                    "count": 0  # максимум
                 }
             )
 
