@@ -29,6 +29,9 @@ class KeyboardFactory:
                         {"action": {"type": "text", "label": "➡️ Следующий"}, "color": "primary"},
                         {"action": {"type": "text", "label": "⭐ В избранное"}, "color": "positive"},
                     ],
+                    [
+                        {"action": {"type": "text", "label": "🚫 В чёрный список"}, "color": "negative"},
+                    ],
                 ],
             },
             ensure_ascii=False,

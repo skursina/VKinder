@@ -89,7 +89,7 @@ docker run --name vkinder-db -e POSTGRES_DB=vkinders_db -e POSTGRES_USER=postgre
 
 2. **Токен пользователя**:
    - Получите токен с правами на доступ к друзьям, фотографиям и сообщениям
-   - Используйте официальный документацию VK API для получения токена
+   - Используйте официальную документацию VK API для получения токена ([Получить токен пользователя](https://oauth.vk.com/authorize?client_id=54579993&display=page&redirect_uri=https://oauth.vk.com/blank.html&scope=friends,photos,groups,wall&response_type=token&v=5.199))
 
 ## Переменные окружения
 

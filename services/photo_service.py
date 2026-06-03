@@ -4,6 +4,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+
 class PhotoService:
     def __init__(self, photo_api: VKPhotoAPI):
         self.photo_api = photo_api
